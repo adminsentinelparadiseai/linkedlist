@@ -114,9 +114,19 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px;line-
     var rec={ name:nm.value.trim(), company:co.value.trim(),
               agreedAt:new Date().toISOString(), version:'2026-12-30',
               terms:'confidentiality+non-use+feedback-assignment' };
-    try{ localStorage.setItem('ll_nda', JSON.stringify(rec)); }
-    catch(e){ err.textContent='Your browser is blocking storage. Turn off private browsing and try again.'; return; }
-    location.href='app.html';
+    try{ localStorage.setItem("ll_nda", JSON.stringify(rec)); }
+    catch(e){ err.textContent="Your browser is blocking storage. Turn off private browsing and try again."; return; }
+
+    // Record the acceptance on LinkedList's side. Fire-and-forget; never blocks entry.
+    try{
+      var fd=new FormData();
+      fd.append("entry.1213318237", rec.name);
+      fd.append("entry.361862544", rec.company || "-");
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSfQ74ryzALGYGKlcdpPYEUtGxNZ41e3AY-RwVwlR6Nd8gVBQw/formResponse",
+            {method:"POST", mode:"no-cors", body:fd});
+    }catch(e){}
+
+    setTimeout(function(){ location.href="app.html"; }, 400);
   });
 
   try{ if(localStorage.getItem('ll_nda')) location.replace('app.html'); }catch(e){}
