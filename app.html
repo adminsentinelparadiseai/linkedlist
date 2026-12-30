@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedList</title>
+<meta name="description" content="LinkedList — Standardizing Trust in the Entertainment Industry. Verified identity, in-app contracts, escrow payments and a Fulfillment Score earned from real work.">
+<style>
+:root{
+  --bg:#0b0c0d; --panel:#141618; --panel2:#1b1e21; --line:#2a2e33;
+  --text:#e8eaec; --muted:#9aa1a8; --teal:#19e3d0; --teal-d:#0fb3a4;
+  --alu:linear-gradient(135deg,#d9dde1 0%,#9ea5ac 45%,#e9ecef 55%,#8d949b 100%);
+  --red:#ff6b6b; --amber:#ffc35c; --green:#3ee08f;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+a{color:var(--teal);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;color:var(--text)}
+.brand .word{background:var(--alu);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:19px}
+nav.main{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav.main a{color:var(--muted);padding:7px 11px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav.main a.on,nav.main a:hover{color:var(--text);background:var(--panel2)}
+.me-chip{display:flex;align-items:center;gap:8px;color:var(--text);font-size:14px;white-space:nowrap}
+main{padding:28px 0 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.side{grid-template-columns:260px minmax(0,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);padding:10px 16px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:#3b4148}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#04201d;font-weight:650}
+.btn.primary:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 11px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+label.f{display:block;margin:0 0 14px}
+label.f span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;background:#0f1113;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+input[type=range]{padding:0}
+input[type=checkbox]{width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;background:transparent;color:var(--muted)}
+.chip.on{border-color:var(--teal);color:var(--teal);background:rgba(25,227,208,.08)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.ok{color:var(--teal);border-color:rgba(25,227,208,.4)}
+.badge.warn{color:var(--amber);border-color:rgba(255,195,92,.4)}
+.badge.bad{color:var(--red);border-color:rgba(255,107,107,.4)}
+.badge.good{color:var(--green);border-color:rgba(62,224,143,.4)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#04201d;background:var(--alu);flex:none}
+.avatar.lg{width:84px;height:84px;font-size:28px}
+.ring{--v:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--v)*1%),#23272b 0);flex:none}
+.ring b{width:52px;height:52px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:17px}
+.ring.lg{width:110px;height:110px}.ring.lg b{width:92px;height:92px;font-size:30px}
+.person{display:flex;gap:14px;align-items:center}
+.list>*+*{border-top:1px solid var(--line)}
+.li{padding:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.hero{padding:40px 0 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:46px;letter-spacing:-.5px}
+.hero .lede{font-size:18px;color:var(--muted);max-width:520px}
+.glow{position:relative}
+.glow:before{content:"";position:absolute;inset:-40px;background:radial-gradient(circle at 50% 50%,rgba(25,227,208,.16),transparent 60%);z-index:-1}
+.steps{display:flex;gap:8px;margin:0 0 20px}
+.steps i{flex:1;height:5px;border-radius:5px;background:#23272b}
+.steps i.on{background:var(--teal)}
+.scanbox{height:200px;border:2px dashed #34393f;border-radius:14px;display:grid;place-items:center;color:var(--muted);text-align:center;position:relative;overflow:hidden}
+.scanbox.oval{border-radius:50%;width:180px;margin:0 auto}
+.scanbox .bar{position:absolute;left:0;right:0;height:3px;background:var(--teal);box-shadow:0 0 18px var(--teal);top:0;animation:scan 1.4s linear infinite}
+@keyframes scan{to{top:100%}}
+.nudge{background:rgba(25,227,208,.08);border:1px solid rgba(25,227,208,.4);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chat{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.msg{max-width:75%;padding:9px 13px;border-radius:14px;background:var(--panel2)}
+.msg.me{align-self:flex-end;background:rgba(25,227,208,.14)}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.pipe span{font-size:12px;padding:5px 10px;border-radius:7px;background:#1d2024;color:var(--muted)}
+.pipe span.done{background:rgba(25,227,208,.14);color:var(--teal)}
+.pipe span.cur{background:var(--teal);color:#04201d;font-weight:650}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--teal);padding:11px 18px;border-radius:10px;z-index:20;max-width:90vw}
+.notice{border-left:3px solid var(--amber);padding:10px 14px;background:rgba(255,195,92,.06);border-radius:0 8px 8px 0;font-size:14px}
+.sig{border:1px dashed #3a4046;border-radius:10px;padding:14px;min-height:64px}
+.sig .name{font-family:"Snell Roundhand","Brush Script MT",cursive;font-size:26px;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+.hide{display:none!important}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:20px}.hero h1{font-size:34px}
+  .g2,.g3,.side{grid-template-columns:1fr}
+  header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px}
+  nav.main{order:3;flex-basis:100%}
+  .me-chip .nm{display:none}
+}
+</style>
+<script>try{if(!localStorage.getItem("ll_nda"))location.replace("index.html");}catch(e){location.replace("index.html");}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="16" height="14" rx="5" fill="none" stroke="#19e3d0" stroke-width="3"/><rect x="13" y="9" width="16" height="14" rx="5" fill="none" stroke="#c9ced3" stroke-width="3"/></svg><span class="word">LinkedList</span></a>
+  <nav class="main" id="nav"></nav>
+  <div class="me-chip" id="mechip"></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap row between"><span>LinkedList v1 prototype · demo data only · no real payments or ID checks</span><button class="btn sm ghost" id="reset">Reset demo</button></div></footer>
+
+<script>
+/* ===== Data ===== */
+const KEY='linkedlist_v1';
+const PILLARS={Sound:['Producer','Audio Engineer','Artist','Songwriter'],Visual:['Videographer','Photographer','Creative Director','Graphic Designer'],Glam:['Makeup Artist','Hair Stylist','Wardrobe Stylist','Tailor'],Talent:['Actor','Dancer','Model','Brand Ambassador'],'Digital Growth':['Social Media Manager','Streamer','Content Strategist','Publicist']};
+const CITIES=['Los Angeles','West Hollywood','Atlanta','New York','Miami','Long Beach'];
+const RELEASED=['midnight in compton','gold rush','sunset drill','velvet ropes'];
+function seed(){
+  const P=(id,name,pillar,specialty,city,rate,ig,bio,hist,role='Creator')=>({id,name,pillar,specialty,city,rate,ig,bio,role,verified:true,history:hist,address:'Private — shown on contracts only'});
+  const h=(...a)=>a.map(x=>({p:x[0],r:x[1],pro:x[2]}));
+  const users=[
+    P('u1','Nia Castillo','Glam','Makeup Artist','Los Angeles',650,'@niaglam','Editorial + red carpet makeup. 9 years on set.',h([1,1,1],[1,1,1],[.8,1,1],[1,1,1])),
+    P('u2','Marcus "Keyz" Bell','Sound','Producer','Atlanta',1200,'@keyzbell','Trap + R&B producer. Stems and split sheets on every beat.',h([1,1,1],[.5,1,1],[1,1,0],[1,1,1])),
+    P('u3','Sofia Reyes','Visual','Videographer','West Hollywood',1800,'@sofiashoots','Music videos and brand campaigns. RED + FX9 kit.',h([1,1,1],[1,1,1],[1,1,1])),
+    P('u4','Tremaine Okafor','Sound','Audio Engineer','Los Angeles',900,'@tremixes','Mix + master. Dolby Atmos certified.',h([1,1,1],[1,0,0],[1,1,1],[1,1,1],[.6,1,1])),
+    P('u5','Jade Kim','Glam','Wardrobe Stylist','New York',1500,'@jadestyles','Tour wardrobe and editorial styling.',h([1,1,1],[1,1,1])),
+    P('u6','Andre Fontaine','Talent','Dancer','Los Angeles',700,'@dreupmoves','Choreographer and featured dancer.',h([.4,1,1],[1,1,1],[1,1,1])),
+    P('u7','Lena Brooks','Digital Growth','Social Media Manager','Miami',2200,'@lenagrows','Launch campaigns for indie artists. 40M views last year.',h([1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1])),
+    P('u8','Rico Alvarez','Glam','Hair Stylist','Long Beach',450,'@ricocuts','Barber + hair for shoots and stage.',[]),
+    P('u9','Velvet House Records','Talent','Brand Ambassador','Los Angeles',0,'@velvethouse','Indie label. Hires crew for shoots and release events.',h([1,1,1],[1,1,1]),'Brand'),
+    P('u10','Imani Shaw','Visual','Photographer','Atlanta',800,'@imanishaw','Album covers and press photos.',h([1,1,1],[1,1,0]))
+  ];
+  const credits=[
+    {id:'c1',project:'"Gold Rush" music video',owner:'u3',collab:'u1',confirmed:true},
+    {id:'c2',project:'"Gold Rush" music video',owner:'u3',collab:'u6',confirmed:true},
+    {id:'c3',project:'Velvet House summer campaign',owner:'u9',collab:'u7',confirmed:true},
+    {id:'c4',project:'"Sunset Drill" single',owner:'u2',collab:'u4',confirmed:true},
+    {id:'c5',project:'Tour wardrobe, West Coast leg',owner:'u5',collab:'u1',confirmed:false}
+  ];
+  return {me:null,users,credits,threads:{u3:[{from:'u3',text:'Hey! Saw your profile. Are you free for a shoot next week?',at:Date.now()-36e5}]},deals:[],beats:[],events:[],audit:[],funnel:{start:0,id:0,selfie:0,done:0}};
+}
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S) S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString();
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+const user=id=>id==='me'?S.me:S.users.find(u=>u.id===id);
+const initials=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const fmtDate=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function score(hist){
+  if(!hist||!hist.length) return null;
+  let num=0,den=0; const rev=hist.slice().reverse();
+  rev.forEach((t,i)=>{const w=Math.pow(.85,i);num+=w*(.4*t.p+.4*t.r+.2*t.pro);den+=w});
+  return Math.round(100*num/den);
+}
+function ring(v,lg){return v==null?`<span class="badge">New · no paid jobs yet</span>`:`<div class="ring${lg?' lg':''}" style="--v:${v}"><b>${v}</b></div>`}
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+function log(action,detail){
+  const prev=S.audit.length?S.audit[S.audit.length-1].hash:'00000000';
+  const e={seq:S.audit.length+1,at:Date.now(),actor:S.me?S.me.name:'system',action,detail};
+  e.prev=prev; e.hash=fnv(prev+JSON.stringify([e.seq,e.at,e.actor,e.action,e.detail]));
+  S.audit.push(e); save();
+}
+function chainOk(){let prev='00000000';for(const e of S.audit){if(e.prev!==prev||fnv(prev+JSON.stringify([e.seq,e.at,e.actor,e.action,e.detail]))!==e.hash)return false;prev=e.hash}return true}
+
+/* ===== Router ===== */
+const routes=[];
+const route=(re,fn,gate=true)=>routes.push({re,fn,gate});
+function go(h){location.hash=h}
+function render(){
+  const h=location.hash.slice(1)||'/';
+  for(const r of routes){const m=h.match(r.re);if(m){
+    if(r.gate){
+      if(!S.me){go('/signup');return}
+      if(!S.me.verified){go('/verify');return}
+      if(!S.me.pillar){go('/setup');return}
+    }
+    $('#app').innerHTML=''; r.fn(...m.slice(1)); chrome(h); window.scrollTo(0,0); return}}
+  go('/');
+}
+function chrome(h){
+  const ready=S.me&&S.me.verified&&S.me.pillar;
+  const items=[['/discover','Discover'],['/messages','Messages'],['/deals','Deals'],['/beat','Beat Check'],['/events','Events'],['/audit','Audit Log'],['/compliance','Compliance']];
+  $('#nav').innerHTML=ready?items.map(([p,l])=>`<a href="#${p}" class="${h.startsWith(p)?'on':''}">${l}</a>`).join(''):'';
+  $('#mechip').innerHTML=ready?`<a href="#/p/me" class="me-chip"><span class="avatar" style="width:32px;height:32px;font-size:12px">${initials(S.me.name)}</span><span class="nm">${esc(S.me.name.split(' ')[0])}</span>${S.me.verified?'<span class="badge ok">✓ Verified</span>':''}</a>`:(S.me?'':`<a class="btn sm primary" href="#/signup">Get Verified</a>`);
+}
+const view=html=>{$('#app').innerHTML=html};
+window.addEventListener('hashchange',render);
+$('#reset').onclick=()=>{if(confirm('Reset all demo data?')){localStorage.removeItem(KEY);S=seed();go('/');render()}};
+
+/* ===== 1. Landing ===== */
+route(/^\/$/,()=>{
+  view(`<section class="hero">
+    <div><span class="badge ok">Founding 100 · now forming</span>
+      <h1>The digital handshake<br>for Hollywood.</h1>
+      <p class="lede">Standardizing Trust in the Entertainment Industry. Every member is ID-verified, every deal has a contract, and every dollar sits in escrow until the work is done.</p>
+      <div class="row" style="margin-top:22px"><a class="btn primary" href="#/${S.me?'discover':'signup'}">${S.me?'Enter LinkedList':'Get Verified'}</a><a class="btn ghost" href="#how">How it works</a></div>
+    </div>
+    <div class="glow"><div class="card">
+      <div class="person"><div class="avatar">NC</div><div><b>Nia Castillo</b> <span class="badge ok">✓ Verified</span><div class="muted small">Makeup Artist · Los Angeles</div></div><div style="margin-left:auto">${ring(score(S.users[0].history))}</div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <div class="row between small"><span class="muted">Contract</span><span>Editorial shoot · $650</span></div>
+      <div class="pipe"><span class="done">Signed</span><span class="done">Funded</span><span class="done">Delivered</span><span class="cur">Released</span></div>
+      <div class="muted small">Paid in 6 hours · Fulfillment Score updated</div>
+    </div></div>
+  </section>
+  <section id="how" class="grid g3" style="margin-top:30px">
+    <div class="card"><h3>1 · Verified</h3><p class="muted">Government ID + live selfie before anyone can browse or post. No catfish, no fake credits.</p></div>
+    <div class="card"><h3>2 · Contracted</h3><p class="muted">California SB 988–ready contracts built in. Names, scope, rate and due date, signed in the app.</p></div>
+    <div class="card"><h3>3 · Paid</h3><p class="muted">Clients fund escrow before work starts. Funds release on delivery and your Fulfillment Score grows.</p></div>
+  </section>
+  <section class="card" style="margin-top:16px"><div class="row between"><div><h3>Built for the whole set</h3><p class="muted" style="margin:0">Sound · Visual · Glam · Talent · Digital Growth — A-list artists to stagehands and engineers.</p></div><a class="btn" href="#/${S.me?'discover':'signup'}">Join the network</a></div></section>`);
+},false);
+
+/* ===== 2. Sign up ===== */
+route(/^\/signup$/,()=>{
+  if(S.me){go(S.me.verified?'/discover':'/verify');return}
+  view(`<div style="max-width:460px;margin:0 auto" class="card">
+    <h2>Create your account</h2><p class="muted">Step 1 of 3. Next you'll verify your identity.</p>
+    <label class="f"><span>Full legal name</span><input id="nm" autocomplete="name" placeholder="As shown on your ID"></label>
+    <label class="f"><span>Email</span><input id="em" type="email" autocomplete="email" placeholder="you@studio.com"></label>
+    <span class="muted small">I'm joining as</span>
+    <div class="chips" id="role" style="margin:6px 0 18px"><button class="chip on" data-v="Creator">Creator — I get hired</button><button class="chip" data-v="Brand">Brand / Client — I hire</button></div>
+    <button class="btn primary" id="go" style="width:100%">Continue to verification</button>
+    <p class="muted small" id="err"></p></div>`);
+  let role='Creator';
+  document.querySelectorAll('#role .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#role .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');role=c.dataset.v});
+  $('#go').onclick=()=>{
+    const nm=$('#nm').value.trim(),em=$('#em').value.trim();
+    if(nm.split(' ').length<2){$('#err').textContent='Enter your first and last name.';return}
+    if(!/^\S+@\S+\.\S+$/.test(em)){$('#err').textContent='Enter a valid email.';return}
+    S.me={id:'me',name:nm,email:em,role,verified:false,history:[]};S.funnel.start++;save();log('account.created',nm+' ('+role+')');go('/verify');
+  };
+},false);
+
+/* ===== 3. Identity Gate ===== */
+route(/^\/verify$/,()=>{
+  if(!S.me){go('/signup');return}
+  if(S.me.verified){go(S.me.pillar?'/discover':'/setup');return}
+  let step=0;
+  const draw=()=>{
+    const bars=[0,1,2].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('');
+    let body='';
+    if(step===0) body=`<h2>Scan your government ID</h2><p class="muted">Driver's license, passport or state ID. Front side.</p><div class="scanbox" id="sb">Place ID inside the frame</div><button class="btn primary" id="act" style="width:100%;margin-top:16px">Scan ID</button>`;
+    if(step===1) body=`<h2>Liveness check</h2><p class="muted">Look at the camera and slowly turn your head. This proves you're a real person and match your ID.</p><div class="scanbox oval" id="sb">Face here</div><button class="btn primary" id="act" style="width:100%;margin-top:16px">Start selfie check</button>`;
+    if(step===2) body=`<h2>Reviewing…</h2><p class="muted">Matching your selfie to your ID.</p><div class="scanbox" id="sb"><div class="bar"></div>Checking document + face match</div>`;
+    view(`<div style="max-width:480px;margin:0 auto" class="card"><div class="steps">${bars}</div>${body}
+      <p class="muted small" style="margin-top:16px">Why we verify: LinkedList only works if everyone is who they say they are. Production uses Stripe Identity; your ID image is never shown to other members. <b>Prototype: nothing is captured.</b></p></div>`);
+    if(step<2) $('#act').onclick=()=>{$('#sb').innerHTML='<div class="bar"></div>Scanning…';$('#act').disabled=true;setTimeout(()=>{if(step===0)S.funnel.id++;else S.funnel.selfie++;save();step++;draw();if(step===2)finish()},1300)};
+  };
+  const finish=()=>setTimeout(()=>{S.me.verified=true;S.funnel.done++;save();log('kyc.verified',S.me.name);toast('Identity verified ✓');go('/setup')},1600);
+  draw();
+},false);
+
+/* ===== 4. Profile setup ===== */
+route(/^\/setup$/,()=>{
+  if(!S.me){go('/signup');return} if(!S.me.verified){go('/verify');return}
+  const m=S.me; let pillar=m.pillar||'Sound';
+  const draw=()=>{
+    view(`<div style="max-width:620px;margin:0 auto" class="card">
+      <span class="badge ok">✓ Verified</span><h2 style="margin-top:10px">Build your profile</h2><p class="muted">This is what clients see in search.</p>
+      <span class="muted small">Pillar</span><div class="chips" id="pl" style="margin:6px 0 16px">${Object.keys(PILLARS).map(p=>`<button class="chip ${p===pillar?'on':''}" data-v="${p}">${p}</button>`).join('')}</div>
+      <div class="grid g2">
+        <label class="f"><span>Specialty</span><select id="sp">${PILLARS[pillar].map(s=>`<option ${s===m.specialty?'selected':''}>${s}</option>`).join('')}</select></label>
+        <label class="f"><span>City</span><select id="ct">${CITIES.map(c=>`<option ${c===m.city?'selected':''}>${c}</option>`).join('')}</select></label>
+        <label class="f"><span>Day rate (USD)</span><input id="rt" type="number" min="0" value="${esc(m.rate??'')}" placeholder="800"></label>
+        <label class="f"><span>Instagram</span><input id="ig" value="${esc(m.ig??'')}" placeholder="@handle"></label>
+      </div>
+      <label class="f"><span>Short bio</span><textarea id="bio" rows="3" placeholder="What you do and who you've worked with">${esc(m.bio??'')}</textarea></label>
+      <label class="f"><span>Mailing address (private — only printed on your contracts, required by CA SB 988)</span><input id="ad" value="${esc(m.address??'')}" placeholder="Street, City, State ZIP"></label>
+      <button class="btn primary" id="sv" style="width:100%">Save and enter LinkedList</button><p class="muted small" id="err"></p></div>`);
+    document.querySelectorAll('#pl .chip').forEach(c=>c.onclick=()=>{pillar=c.dataset.v;draw()});
+    $('#sv').onclick=()=>{
+      const ad=$('#ad').value.trim(); if(ad.length<8){$('#err').textContent='Add a mailing address — contracts need it.';return}
+      Object.assign(m,{pillar,specialty:$('#sp').value,city:$('#ct').value,rate:+$('#rt').value||0,ig:$('#ig').value.trim(),bio:$('#bio').value.trim(),address:ad});
+      save();log('profile.saved',m.specialty+' · '+m.city);go('/discover');
+    };
+  };
+  draw();
+},false);
+
+/* ===== 5. Discover ===== */
+const F={city:'',pillar:'',spec:'',min:0,q:''};
+route(/^\/discover$/,()=>{
+  view(`<div class="row between" style="margin-bottom:16px"><div><h1>Discover</h1><p class="muted" style="margin:0">Every profile is ID-verified. Filter by what matters.</p></div></div>
+  <div class="grid side">
+    <aside class="card" style="align-self:start">
+      <label class="f"><span>Search</span><input id="q" placeholder="Name or keyword" value="${esc(F.q)}"></label>
+      <label class="f"><span>City</span><select id="fc"><option value="">Any city</option>${CITIES.map(c=>`<option ${c===F.city?'selected':''}>${c}</option>`).join('')}</select></label>
+      <label class="f"><span>Pillar</span><select id="fp"><option value="">All pillars</option>${Object.keys(PILLARS).map(p=>`<option ${p===F.pillar?'selected':''}>${p}</option>`).join('')}</select></label>
+      <label class="f"><span>Specialty</span><select id="fs"><option value="">Any specialty</option>${(F.pillar?PILLARS[F.pillar]:Object.values(PILLARS).flat()).map(s=>`<option ${s===F.spec?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label class="f"><span>Minimum Fulfillment Score: <b id="mv">${F.min}</b></span><input id="fm" type="range" min="0" max="100" step="5" value="${F.min}"></label>
+      <button class="btn sm ghost" id="clr">Clear filters</button>
+    </aside>
+    <section id="res" class="grid g2" style="align-content:start"></section>
+  </div>`);
+  const drawRes=()=>{
+    const q=F.q.toLowerCase();
+    const r=S.users.filter(u=>(!F.city||u.city===F.city)&&(!F.pillar||u.pillar===F.pillar)&&(!F.spec||u.specialty===F.spec)&&((score(u.history)??0)>=F.min)&&(!q||(u.name+u.bio+u.specialty).toLowerCase().includes(q)));
+    $('#res').innerHTML=r.length?r.map(u=>`<a class="card" href="#/p/${u.id}" style="color:inherit;display:block">
+      <div class="person"><div class="avatar">${initials(u.name)}</div><div style="min-width:0"><b>${esc(u.name)}</b><div class="muted small">${esc(u.specialty)} · ${esc(u.city)}</div></div><div style="margin-left:auto">${ring(score(u.history))}</div></div>
+      <p class="muted small" style="margin:12px 0 10px">${esc(u.bio)}</p>
+      <div class="row"><span class="badge ok">✓ Verified</span><span class="badge">${esc(u.pillar)}</span>${u.rate?`<span class="badge">${money(u.rate)}/day</span>`:''}<span class="badge">${u.history.length} paid jobs</span></div></a>`).join(''):`<div class="card muted">No matches. Loosen a filter or lower the minimum score.</div>`;
+  };
+  const bind=(id,k,ev='change',fn=v=>v)=>$(id).addEventListener(ev,e=>{F[k]=fn(e.target.value);if(k==='pillar'){F.spec='';render();return}if(k==='min')$('#mv').textContent=F.min;drawRes()});
+  bind('#q','q','input');bind('#fc','city');bind('#fp','pillar');bind('#fs','spec');bind('#fm','min','input',Number);
+  $('#clr').onclick=()=>{Object.assign(F,{city:'',pillar:'',spec:'',min:0,q:''});render()};
+  drawRes();
+});
+
+/* ===== 6. Profile ===== */
+route(/^\/p\/(\w+)$/,id=>{
+  const u=user(id); if(!u){go('/discover');return}
+  const sc=score(u.history), mine=id==='me';
+  const cr=S.credits.filter(c=>c.owner===id||c.collab===id);
+  const worked=[...new Set(cr.filter(c=>c.confirmed).map(c=>c.owner===id?c.collab:c.owner))].map(user).filter(Boolean);
+  const avg=k=>u.history.length?Math.round(100*u.history.reduce((a,t)=>a+t[k],0)/u.history.length):null;
+  view(`<div class="grid side">
+    <aside class="card" style="align-self:start;text-align:center">
+      <div class="avatar lg" style="margin:0 auto 12px">${initials(u.name)}</div>
+      <h2 style="margin-bottom:4px">${esc(u.name)}</h2><div class="muted">${esc(u.specialty)} · ${esc(u.city)}</div>
+      <div class="row" style="justify-content:center;margin:12px 0"><span class="badge ok">✓ ID Verified</span><span class="badge">${esc(u.role)}</span></div>
+      ${u.ig?`<div class="small"><span class="muted">Instagram</span> ${esc(u.ig)}</div>`:''}
+      ${u.rate?`<div class="small"><span class="muted">Day rate</span> ${money(u.rate)}</div>`:''}
+      <div class="row" style="justify-content:center;margin-top:16px">${mine?`<a class="btn" href="#/setup">Edit profile</a>`:`<a class="btn" href="#/messages/${u.id}">Message</a><a class="btn primary" href="#/contract/${u.id}">Hire with escrow</a>`}</div>
+    </aside>
+    <section class="grid">
+      <div class="card"><div class="row" style="gap:24px">${ring(sc,true)}<div style="flex:1;min-width:220px"><h3>Fulfillment Score</h3><p class="muted small" style="margin:0 0 10px">Earned only from paid, completed contracts. Recent jobs count more.</p>
+        <div class="grid g3 small"><div><div class="muted">Punctuality</div><b>${avg('p')??'—'}${avg('p')!=null?'%':''}</b></div><div><div class="muted">Reliability</div><b>${avg('r')??'—'}${avg('r')!=null?'%':''}</b></div><div><div class="muted">Professionalism</div><b>${avg('pro')??'—'}${avg('pro')!=null?'%':''}</b></div></div></div></div></div>
+      <div class="card"><h3>About</h3><p class="muted" style="margin:0">${esc(u.bio||'No bio yet.')}</p></div>
+      <div class="card"><h3>Credits</h3><div class="list">${cr.length?cr.map(c=>`<div class="li row between"><span>${esc(c.project)} <span class="muted small">with ${esc(user(c.owner===id?c.collab:c.owner)?.name)}</span></span>${c.confirmed?'<span class="badge ok">✓ Verified Credit</span>':'<span class="badge warn">Awaiting confirmation</span>'}</div>`).join(''):'<div class="li muted">No credits yet. Credits appear after a paid job when your collaborator confirms.</div>'}</div></div>
+      <div class="card"><h3>Worked With</h3><div class="row">${worked.length?worked.map(w=>`<a href="#/p/${w.id}" class="badge" style="color:var(--text)">${esc(w.name)}</a>`).join(''):'<span class="muted">—</span>'}</div></div>
+    </section></div>`);
+});
+
+/* ===== 7. Messages ===== */
+const PRICE=/\$\s?\d|\b\d+\s?(k|dollars|usd|bucks)\b|\b(rate|price|pay|budget|fee|cost)\b/i;
+route(/^\/messages(?:\/(\w+))?$/,id=>{
+  const ids=Object.keys(S.threads);
+  if(id&&!S.threads[id]){S.threads[id]=[];save()}
+  const cur=id||ids[0];
+  const t=cur?S.threads[cur]:null, other=cur?user(cur):null;
+  view(`<h1>Messages</h1><p class="muted">End-to-end encrypted in production. Talk money here and we'll help you lock it in.</p>
+  <div class="grid side"><aside class="card list" style="align-self:start;padding:8px 16px">${Object.keys(S.threads).map(k=>{const u=user(k),last=S.threads[k].slice(-1)[0];return `<a href="#/messages/${k}" class="li person" style="color:inherit"><div class="avatar" style="width:36px;height:36px;font-size:13px">${initials(u.name)}</div><div style="min-width:0"><b class="small">${esc(u.name)}</b><div class="muted small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px">${esc(last?last.text:'New conversation')}</div></div></a>`}).join('')||'<div class="li muted">No conversations.</div>'}</aside>
+  <section class="card">${other?`<div class="row between"><a href="#/p/${other.id}" class="person" style="color:inherit"><div class="avatar" style="width:36px;height:36px;font-size:13px">${initials(other.name)}</div><b>${esc(other.name)}</b><span class="badge ok">✓ Verified</span></a><a class="btn sm" href="#/contract/${other.id}">New contract</a></div>
+    <div class="chat" id="chat">${t.map(m=>`<div class="msg ${m.from==='me'?'me':''}">${esc(m.text)}<div class="muted small">${fmtDate(m.at)}</div></div>`).join('')}</div>
+    <div id="nudge" class="nudge hide" style="margin:8px 0"><span>💡 <b>Secure this deal with an Escrow Contract now.</b> <span class="muted small">Payment held safely until the work is delivered.</span></span><a class="btn sm primary" href="#/contract/${other.id}">Create contract</a></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="tx" placeholder="Write a message… (try “$800 for the day?”)"><button class="btn primary" id="snd">Send</button></div>`:'<p class="muted">Pick someone from Discover to start a conversation.</p>'}</section></div>`);
+  if(!other) return;
+  const c=$('#chat'); c.scrollTop=c.scrollHeight;
+  if(t.some(m=>PRICE.test(m.text)))$('#nudge').classList.remove('hide');
+  $('#tx').addEventListener('input',e=>{if(PRICE.test(e.target.value))$('#nudge').classList.remove('hide')});
+  const send=()=>{const v=$('#tx').value.trim();if(!v)return;t.push({from:'me',text:v,at:Date.now()});
+    if(t.filter(m=>m.from!=='me').length<3) setTimeout(()=>{t.push({from:cur,text:PRICE.test(v)?'That works for me — send the contract through LinkedList so it\'s in escrow.':'Sounds good! What dates are you thinking?',at:Date.now()});save();render()},900);
+    save();render()};
+  $('#snd').onclick=send; $('#tx').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+});
+
+/* ===== 8. Contract builder ===== */
+route(/^\/contract\/(\w+)$/,id=>{
+  const cr=user(id); if(!cr||id==='me'){go('/discover');return}
+  const rows=[{d:cr.specialty+' services — 1 day',q:1,p:cr.rate||500}];
+  const draw=()=>{
+    const total=rows.reduce((a,r)=>a+(+r.q||0)*(+r.p||0),0);
+    view(`<a href="#/p/${cr.id}" class="small">← Back to ${esc(cr.name)}</a><h1 style="margin-top:8px">New contract</h1><p class="muted">Both parties sign, then the client funds escrow. Work can't start until it's funded.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Parties</h3><table><tr><th>Client</th><td><b>${esc(S.me.name)}</b><div class="muted small">${esc(S.me.address)}</div></td></tr><tr><th>Creator</th><td><b>${esc(cr.name)}</b><div class="muted small">${esc(cr.address)}</div></td></tr></table><p class="muted small">Names and mailing addresses pulled from verified profiles.</p></div>
+      <div class="card"><h3>Payment terms</h3>
+        <label class="f"><span>Payment due (date funds release after delivery)</span><input id="due" type="date" value="${new Date(Date.now()+7*864e5).toISOString().slice(0,10)}"></label>
+        <label class="f"><span>Project name</span><input id="proj" placeholder="e.g. “Velvet” music video shoot"></label>
+        <div class="row between"><span class="muted">Total held in escrow</span><b style="font-size:22px">${money(total)}</b></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="row between"><h3>Itemized services</h3><button class="btn sm" id="add">+ Add line</button></div>
+      <table><thead><tr><th>Service</th><th style="width:90px">Qty</th><th style="width:130px">Price</th><th style="width:110px">Line</th><th style="width:40px"></th></tr></thead><tbody>
+      ${rows.map((r,i)=>`<tr><td><input data-i="${i}" data-k="d" value="${esc(r.d)}"></td><td><input data-i="${i}" data-k="q" type="number" min="1" value="${r.q}"></td><td><input data-i="${i}" data-k="p" type="number" min="0" value="${r.p}"></td><td>${money(r.q*r.p)}</td><td>${rows.length>1?`<button class="btn sm ghost danger" data-del="${i}">✕</button>`:''}</td></tr>`).join('')}</tbody></table>
+      ${total>250?`<div class="notice" style="margin-top:14px"><b>California SB 988 applies</b> (Freelance Worker Protection Act, work over $250): this contract includes both parties' names and mailing addresses, itemized services, the rate and a payment due date, and will be kept for 4 years.</div>`:''}
+    </div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn primary" id="sign" ${total<=0?'disabled':''}>Sign as client & send</button></div>`);
+    document.querySelectorAll('input[data-i]').forEach(inp=>inp.onchange=()=>{rows[inp.dataset.i][inp.dataset.k]=inp.dataset.k==='d'?inp.value:+inp.value;draw()});
+    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.del,1);draw()});
+    $('#add').onclick=()=>{rows.push({d:'',q:1,p:0});draw()};
+    $('#sign').onclick=()=>{
+      const d={id:uid('d'),client:'me',creator:cr.id,project:$('#proj').value.trim()||cr.specialty+' booking',services:rows.map(r=>({...r})),total,due:$('#due').value,status:'sent',at:{created:Date.now(),clientSigned:Date.now()},retainUntil:new Date(Date.now()+4*365*864e5).toISOString().slice(0,10)};
+      S.deals.unshift(d);save();log('contract.signed_by_client',`${d.project} · ${money(total)} · with ${cr.name}`);toast('Signed and sent');go('/deal/'+d.id);
+    };
+  };
+  draw();
+});
+
+/* ===== 9. Deals ===== */
+const STAGES=[['sent','Sent'],['signed','Signed'],['funded','Funded'],['delivered','Delivered'],['released','Released'],['rated','Rated']];
+const stageIdx=s=>STAGES.findIndex(x=>x[0]===s);
+const pipe=s=>`<div class="pipe">${STAGES.map(([k,l],i)=>`<span class="${i<stageIdx(s)?'done':i===stageIdx(s)?'cur':''}">${l}</span>`).join('')}</div>`;
+route(/^\/deals$/,()=>{
+  view(`<h1>Deals</h1><p class="muted">Every contract and where the money is.</p>
+  <div class="card">${S.deals.length?`<table><thead><tr><th>Project</th><th>With</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${S.deals.map(d=>`<tr><td>${esc(d.project)}</td><td>${esc(user(d.creator).name)}</td><td>${money(d.total)}</td><td><span class="badge ${['released','rated'].includes(d.status)?'ok':d.status==='funded'||d.status==='delivered'?'warn':''}">${STAGES[stageIdx(d.status)][1]}</span></td><td><a class="btn sm" href="#/deal/${d.id}">Open</a></td></tr>`).join('')}</tbody></table>`:`<p class="muted">No deals yet. Find someone in <a href="#/discover">Discover</a> and tap “Hire with escrow”.</p>`}</div>`);
+});
+route(/^\/deal\/(\w+)$/,id=>{
+  const d=S.deals.find(x=>x.id===id); if(!d){go('/deals');return}
+  const cr=user(d.creator), s=d.status;
+  const step=(fn)=>{fn();save();render()};
+  let actions='';
+  if(s==='sent') actions=`<p class="muted">Waiting for ${esc(cr.name)} to review and sign.</p><button class="btn" id="a1">Demo: ${esc(cr.name.split(' ')[0])} signs</button>`;
+  if(s==='signed') actions=`<p>Both parties signed. <b>Fund escrow to start the work.</b> Money is held by the payment processor, not by either party.</p><button class="btn primary" id="a1">Fund escrow · ${money(d.total)}</button><p class="muted small">Production: Stripe Connect. Prototype: no card is charged.</p>`;
+  if(s==='funded') actions=`<p><span class="badge ok">Funded</span> ${esc(cr.name)} can start. Funds release when you approve the delivery.</p><button class="btn" id="a1">Demo: ${esc(cr.name.split(' ')[0])} marks delivered</button>`;
+  if(s==='delivered') actions=`<p>${esc(cr.name)} delivered. Releasing within 24 hours keeps <i>your</i> punctuality high.</p><div class="row"><button class="btn primary" id="a1">Release funds now</button><button class="btn ghost" id="a2">Demo: release 3 days late</button><button class="btn ghost danger" id="a3">Open dispute</button></div>`;
+  if(s==='released') actions=`<p><span class="badge ok">Paid</span> How was working with ${esc(cr.name)}?</p><div class="row"><button class="btn" id="up">👍 Professional</button><button class="btn" id="dn">👎 Not professional</button></div>`;
+  if(s==='rated') actions=`<p><span class="badge ok">Complete</span> Score updated. Tag the crew who worked on this — it becomes a Verified Credit when they confirm.</p>
+    <div class="row" style="flex-wrap:nowrap"><select id="tg">${S.users.filter(u=>u.id!==cr.id).map(u=>`<option value="${u.id}">${esc(u.name)} — ${esc(u.specialty)}</option>`).join('')}</select><button class="btn" id="tag">Tag</button></div>
+    <div class="list" style="margin-top:12px">${S.credits.filter(c=>c.deal===d.id).map(c=>`<div class="li row between"><span>${esc(user(c.collab).name)}</span>${c.confirmed?'<span class="badge ok">✓ Verified Credit</span>':`<span class="row"><span class="badge warn">Awaiting confirmation</span><button class="btn sm" data-cf="${c.id}">Demo: they confirm</button></span>`}</div>`).join('')}</div>`;
+  view(`<a href="#/deals" class="small">← Deals</a><h1 style="margin-top:8px">${esc(d.project)}</h1>${pipe(s)}
+  <div class="grid g2"><div class="card">${actions}</div>
+    <div class="card"><h3>Contract</h3><table>
+      <tr><th>Client</th><td>${esc(S.me.name)}<div class="muted small">${esc(S.me.address)}</div></td></tr>
+      <tr><th>Creator</th><td>${esc(cr.name)}<div class="muted small">${esc(cr.address)}</div></td></tr>
+      ${d.services.map(r=>`<tr><th>Service</th><td>${esc(r.d)} × ${r.q} · ${money(r.q*r.p)}</td></tr>`).join('')}
+      <tr><th>Total</th><td><b>${money(d.total)}</b></td></tr><tr><th>Due</th><td>${esc(d.due)}</td></tr><tr><th>Retain until</th><td>${esc(d.retainUntil)} <span class="muted small">(4 yrs, SB 988)</span></td></tr></table>
+      <div class="grid g2" style="margin-top:14px"><div class="sig"><div class="muted small">Client</div><div class="name">${esc(S.me.name)}</div></div><div class="sig"><div class="muted small">Creator</div>${d.at.creatorSigned?`<div class="name">${esc(cr.name)}</div>`:'<span class="muted">Not signed</span>'}</div></div></div></div>`);
+  const b=x=>$(x);
+  if(s==='sent') b('#a1').onclick=()=>step(()=>{d.status='signed';d.at.creatorSigned=Date.now();log('contract.signed_by_creator',d.project+' · '+cr.name)});
+  if(s==='signed') b('#a1').onclick=()=>step(()=>{d.status='funded';d.at.funded=Date.now();log('escrow.funded',money(d.total)+' held · '+d.project)});
+  if(s==='funded') b('#a1').onclick=()=>step(()=>{d.status='delivered';d.at.delivered=Date.now();log('work.delivered',d.project)});
+  if(s==='delivered'){
+    const rel=h=>step(()=>{d.status='released';d.at.released=d.at.delivered+h*36e5;d.relHours=h;log('escrow.released',money(d.total)+' to '+cr.name+' · '+h+'h after delivery')});
+    b('#a1').onclick=()=>rel(Math.max(1,Math.round((Date.now()-d.at.delivered)/36e5)));
+    b('#a2').onclick=()=>rel(72);
+    b('#a3').onclick=()=>{if(confirm('Open a dispute? Funds stay in escrow until resolved.')){d.disputed=true;log('escrow.dispute_opened',d.project);step(()=>{d.status='released';d.at.released=Date.now();d.relHours=1});toast('Dispute logged (demo: resolved and released)')}};
+  }
+  if(s==='released'){
+    const rate=thumb=>step(()=>{
+      const h=d.relHours||1; const p=h<=24?1:h>=168?0:+(1-(h-24)/144).toFixed(2);
+      const before=score(cr.history); cr.history.push({p,r:d.disputed?0:1,pro:thumb});
+      d.status='rated'; S.me.history.push({p,r:1,pro:1});
+      log('rating.submitted',`${cr.name}: ${thumb?'👍':'👎'} · score ${before??'new'} → ${score(cr.history)}`);
+      toast(`${cr.name.split(' ')[0]}'s score: ${before??'new'} → ${score(cr.history)}`);
+    });
+    b('#up').onclick=()=>rate(1); b('#dn').onclick=()=>rate(0);
+  }
+  if(s==='rated'){
+    b('#tag').onclick=()=>step(()=>{const c=$('#tg').value;S.credits.push({id:uid('c'),deal:d.id,project:d.project,owner:cr.id,collab:c,confirmed:false});log('credit.tagged',d.project+' · '+user(c).name)});
+    document.querySelectorAll('[data-cf]').forEach(x=>x.onclick=()=>step(()=>{const c=S.credits.find(k=>k.id===x.dataset.cf);c.confirmed=true;log('credit.confirmed',c.project+' · '+user(c.collab).name)}));
+  }
+});
+
+/* ===== 11. Beat Check (6 clicks) ===== */
+route(/^\/beat$/,()=>{
+  if(!S.beatDraft) S.beatDraft={step:1,title:'',scan:null,stems:false,splits:[{who:S.me.name,pct:100}],warrant:false};
+  const B=S.beatDraft;
+  const labels=['Upload','Fingerprint scan','Stems','Split sheet','Ownership warrant','Publish'];
+  const sum=B.splits.reduce((a,s)=>a+(+s.pct||0),0);
+  let body='';
+  if(B.step===1) body=`<h3>1 · Upload your beat</h3><label class="f"><span>Beat title</span><input id="bt" value="${esc(B.title)}" placeholder="e.g. Late Night Drive"></label><div class="scanbox" style="height:120px">Drop WAV / MP3 here<br><span class="small">(prototype: file is not uploaded)</span></div><button class="btn primary" id="nx" style="margin-top:14px">1 · Upload</button>`;
+  if(B.step===2) body=`<h3>2 · Fingerprint scan</h3><p class="muted">Checks the audio against released music so buyers never pay for a “dead track.” Production: ACRCloud.</p>${B.scan==='match'?`<div class="notice" style="border-color:var(--red)"><b>Match found.</b> “${esc(B.title)}” matches a track already released on streaming services. Listing is blocked.</div><button class="btn" id="back" style="margin-top:12px">Start over with a different beat</button>`:B.scan==='clear'?'':`<button class="btn primary" id="nx">2 · Run scan</button>`}<p class="muted small" style="margin-top:12px">Demo tip: titles like “Gold Rush” or “Sunset Drill” return a match.</p>`;
+  if(B.step===3) body=`<h3>3 · Attach stems</h3><p class="muted">Buyers get the separated tracks (drums, bass, melody, vocals).</p><div class="scanbox" style="height:110px">Drop stems .zip<br><span class="small">(prototype)</span></div><button class="btn primary" id="nx" style="margin-top:14px">3 · Attach stems</button>`;
+  if(B.step===4) body=`<h3>4 · Split sheet</h3><p class="muted">Who owns what. Payouts split automatically on every sale.</p>${B.splits.map((s,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input data-sw="${i}" value="${esc(s.who)}" placeholder="Name"><input data-sp="${i}" type="number" min="0" max="100" value="${s.pct}" style="width:100px"><span>%</span></div>`).join('')}<div class="row between"><button class="btn sm" id="addsp">+ Add writer/producer</button><b style="color:${sum===100?'var(--teal)':'var(--red)'}">Total ${sum}%</b></div><button class="btn primary" id="nx" style="margin-top:14px" ${sum!==100?'disabled':''}>4 · Lock splits</button>`;
+  if(B.step===5) body=`<h3>5 · Warrant of ownership</h3><div class="notice">I, <b>${esc(S.me.name)}</b>, confirm I own or control the rights to “${esc(B.title)}”, that it contains no uncleared samples, that it has not been sold exclusively elsewhere, and that the split sheet above is accurate. I understand false statements remove my listing and lower my Fulfillment Score.</div><button class="btn primary" id="nx" style="margin-top:14px">5 · Sign warrant</button>`;
+  if(B.step===6) body=`<h3>6 · Publish</h3><p>All checks passed. Your listing goes live to verified buyers.</p><button class="btn primary" id="nx">6 · Publish listing</button>`;
+  view(`<h1>Beat Check</h1><p class="muted">Six clicks from upload to a verified, clean listing.</p>
+  <div class="grid side"><aside class="card list" style="align-self:start;padding:6px 16px">${labels.map((l,i)=>`<div class="li row between"><span class="${i+1===B.step?'':'muted'}">${i+1} · ${l}</span>${i+1<B.step?'<span class="badge ok">✓</span>':''}</div>`).join('')}</aside>
+  <section class="grid" style="align-content:start"><div class="card">${body}</div>
+  <div class="card"><h3>Your listings</h3><div class="list">${S.beats.length?S.beats.map(b=>`<div class="li row between"><span><b>${esc(b.title)}</b> <span class="muted small">${b.splits.map(s=>esc(s.who)+' '+s.pct+'%').join(' · ')}</span></span><span class="row"><span class="badge ok">✓ Clean · Live</span><button class="btn sm" disabled title="Phase 2">Send to DSPs (Phase 2)</button></span></div>`).join(''):'<div class="li muted">No listings yet.</div>'}</div></div></section></div>`);
+  const nx=$('#nx');
+  if(B.step===1) nx.onclick=()=>{const t=$('#bt').value.trim();if(!t){toast('Add a title');return}B.title=t;B.step=2;save();log('beat.uploaded',t);render()};
+  if(B.step===2&&nx) nx.onclick=()=>{nx.disabled=true;nx.textContent='Scanning…';setTimeout(()=>{const m=RELEASED.includes(B.title.toLowerCase());B.scan=m?'match':'clear';log('beat.fingerprint',B.title+' · '+(m?'MATCH — blocked':'clear'));if(!m)B.step=3;save();render()},1400)};
+  if(B.step===2&&$('#back')) $('#back').onclick=()=>{S.beatDraft=null;save();render()};
+  if(B.step===3) nx.onclick=()=>{B.stems=true;B.step=4;save();render()};
+  if(B.step===4){
+    document.querySelectorAll('[data-sw]').forEach(i=>i.onchange=()=>{B.splits[i.dataset.sw].who=i.value;save()});
+    document.querySelectorAll('[data-sp]').forEach(i=>i.onchange=()=>{B.splits[i.dataset.sp].pct=+i.value;save();render()});
+    $('#addsp').onclick=()=>{B.splits.push({who:'',pct:0});save();render()};
+    nx.onclick=()=>{B.step=5;save();log('beat.splits',B.title+' · '+B.splits.map(s=>s.who+' '+s.pct+'%').join(', '));render()};
+  }
+  if(B.step===5) nx.onclick=()=>{B.warrant=true;B.step=6;save();log('beat.warrant_signed',B.title);render()};
+  if(B.step===6) nx.onclick=()=>{S.beats.unshift({title:B.title,splits:B.splits,at:Date.now()});log('beat.published',B.title);S.beatDraft=null;save();toast('Listing live ✓');render()};
+});
+
+/* ===== 12. Events ===== */
+route(/^\/events$/,()=>{
+  const now=Date.now();
+  const st=i=>i.revoked?['Revoked','bad']:i.used?['Used','']:now>i.exp?['Expired','warn']:['Active','ok'];
+  view(`<h1>Private Events</h1><p class="muted">Listening parties, release parties and industry meetings. Each invite is a single-use link tied to one verified member and it expires — screenshots and forwards don't work.</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="card"><h3>New event</h3>
+      <label class="f"><span>Title</span><input id="et" placeholder="Album listening party"></label>
+      <div class="grid g2"><label class="f"><span>Date & time</span><input id="ed" type="datetime-local"></label><label class="f"><span>Links expire after</span><select id="ex"><option value="2">2 hours</option><option value="24" selected>24 hours</option><option value="72">3 days</option></select></label></div>
+      <label class="f"><span>Stream / room link (hidden from guests until they redeem)</span><input id="es" placeholder="https://…"></label>
+      <button class="btn primary" id="mk">Create event</button></div>
+    <div class="grid">${S.events.length?S.events.map(e=>`<div class="card"><div class="row between"><div><h3 style="margin:0">${esc(e.title)}</h3><span class="muted small">${e.when?fmtDate(e.when):'Date TBD'}</span></div><span class="badge">${e.invites.length} invited</span></div>
+      <div class="row" style="flex-wrap:nowrap;margin:12px 0"><select data-ev="${e.id}">${S.users.filter(u=>!e.invites.some(i=>i.to===u.id)).map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select><button class="btn sm" data-inv="${e.id}">Invite</button></div>
+      <table>${e.invites.map(i=>{const [l,c]=st(i);return `<tr><td>${esc(user(i.to).name)}<div class="mono muted">ll.link/e/${i.tok.slice(0,10)}…</div></td><td><span class="badge ${c}">${l}</span></td><td style="text-align:right">${l==='Active'?`<button class="btn sm" data-open="${e.id}|${i.tok}">Demo: guest opens</button> <button class="btn sm ghost danger" data-rev="${e.id}|${i.tok}">Revoke</button>`:l==='Used'?`<button class="btn sm ghost" data-open="${e.id}|${i.tok}">Try link again</button>`:''}</td></tr>`}).join('')}</table></div>`).join(''):'<div class="card muted">No events yet.</div>'}</div>
+  </div>`);
+  $('#mk').onclick=()=>{const t=$('#et').value.trim();if(!t){toast('Add a title');return}
+    const e={id:uid('e'),title:t,when:$('#ed').value?new Date($('#ed').value).getTime():null,ttl:+$('#ex').value,stream:$('#es').value.trim(),invites:[]};S.events.unshift(e);save();log('event.created',t);render()};
+  const find=v=>{const [eid,tok]=v.split('|');const e=S.events.find(x=>x.id===eid);return [e,e.invites.find(i=>i.tok===tok)]};
+  document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{const e=S.events.find(x=>x.id===b.dataset.inv);const to=document.querySelector(`[data-ev="${e.id}"]`).value;if(!to)return;
+    e.invites.push({to,tok:hex(16),exp:Date.now()+e.ttl*36e5,used:false,revoked:false});save();log('event.invite_issued',e.title+' · '+user(to).name);render()});
+  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const [e,i]=find(b.dataset.rev);i.revoked=true;save();log('event.invite_revoked',e.title+' · '+user(i.to).name);render()});
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const [e,i]=find(b.dataset.open);
+    if(i.used){toast('⛔ This link was already used. It can’t be shared or reopened.');log('event.invite_reuse_blocked',e.title+' · '+user(i.to).name);return}
+    i.used=true;save();log('event.invite_redeemed',e.title+' · '+user(i.to).name);toast(`✓ ${user(i.to).name.split(' ')[0]} admitted — link now burned`);render()});
+});
+
+/* ===== 13. Audit Log ===== */
+route(/^\/audit$/,()=>{
+  const ok=chainOk(), f=S.funnel;
+  const done=S.deals.filter(d=>d.at.released);
+  const ttp=done.length?Math.round(done.reduce((a,d)=>a+(d.at.released-d.at.clientSigned)/36e5,0)/done.length):null;
+  const links=S.credits.filter(c=>c.confirmed).length, people=S.users.length+(S.me?1:0);
+  view(`<h1>Governance Audit Log</h1><p class="muted">Read-only record for partners. Every contract, signature and dollar moved, in order. Each entry is chained to the one before it, so any edit breaks the chain.</p>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card"><div class="muted small">Chain integrity</div><h2 style="margin:6px 0 0;color:${ok?'var(--teal)':'var(--red)'}">${ok?'✓ Intact':'✕ Broken'}</h2><div class="muted small">${S.audit.length} entries</div></div>
+    <div class="card"><div class="muted small">Time-to-Pay (sign → release)</div><h2 style="margin:6px 0 0">${ttp==null?'—':ttp+' h'}</h2><div class="muted small">${done.length} paid deals</div></div>
+    <div class="card"><div class="muted small">Network Density</div><h2 style="margin:6px 0 0">${(links/people).toFixed(2)}</h2><div class="muted small">verified links per member</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h3>Verification funnel</h3><div class="grid g3 small" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['Started',f.start],['ID scanned',f.id],['Selfie passed',f.selfie],['Verified',f.done]].map(([l,v])=>`<div><div class="muted">${l}</div><b style="font-size:20px">${v}</b></div>`).join('')}</div></div>
+  <div class="card" style="overflow-x:auto"><div class="row between"><h3>Entries</h3><button class="btn sm" id="exp">Export CSV</button></div>
+  <table><thead><tr><th>#</th><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th><th>Hash</th></tr></thead><tbody>${S.audit.slice().reverse().map(e=>`<tr><td>${e.seq}</td><td class="small">${fmtDate(e.at)}</td><td class="small">${esc(e.actor)}</td><td class="mono">${esc(e.action)}</td><td class="small">${esc(e.detail)}</td><td class="mono muted">${e.hash}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No entries yet.</td></tr>'}</tbody></table></div>`);
+  $('#exp').onclick=()=>{const csv=['seq,time,actor,action,detail,prev,hash',...S.audit.map(e=>[e.seq,new Date(e.at).toISOString(),e.actor,e.action,e.detail,e.prev,e.hash].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='linkedlist-audit-log.csv';a.click()};
+});
+
+/* ===== 14. Compliance ===== */
+route(/^\/compliance$/,()=>{
+  view(`<h1>Compliance</h1><p class="muted">Keep your music from getting struck or taken down.</p>
+  <div class="grid g2"><div class="card"><span class="badge ok">Partner service</span><h2 style="margin-top:10px">Sentinel Paradise Music Audit</h2>
+    <ul class="muted"><li>Metadata cleanup (ISRC, writers, splits, credits)</li><li>AI-transparency disclosure for AI-assisted tracks</li><li>Copyright and sample risk review before release</li></ul>
+    <div class="row between"><span class="muted">Fee</span><b>Set by partners</b></div>
+    <button class="btn primary" id="req" style="margin-top:14px;width:100%">Request an audit</button></div>
+  <div class="card"><h3>Why it matters</h3><p class="muted">Labels, distributors and streaming services increasingly ask for clean metadata and AI disclosure. A Sentinel audit gives you a record to show them — and protects your Fulfillment Score from disputes.</p></div></div>`);
+  $('#req').onclick=()=>{log('compliance.audit_requested',S.me.name);toast('Request sent to Sentinel Paradise (demo)')};
+});
+
+render();
+</script>
+</body>
+</html>
