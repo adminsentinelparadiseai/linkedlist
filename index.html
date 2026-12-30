@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedList — Confidential Preview</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#0b0c0d; --panel:#141618; --panel2:#1b1e21; --line:#2a2e33;
+  --text:#e8eaec; --muted:#9aa1a8; --teal:#19e3d0; --teal-d:#0fb3a4;
+  --alu:linear-gradient(135deg,#d9dde1 0%,#9ea5ac 45%,#e9ecef 55%,#8d949b 100%);
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:40px 18px 64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;margin-bottom:28px}
+.brand .word{background:var(--alu);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+.mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--teal),var(--teal-d));flex:0 0 auto}
+h1{font-size:25px;line-height:1.25;margin:0 0 10px}
+.lede{color:var(--muted);margin:0 0 26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+ol{margin:0;padding-left:20px}
+ol li{margin-bottom:12px}
+ol li b{color:var(--text)}
+.fine{font-size:13px;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+label.field{display:block;margin-bottom:16px}
+label.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;color:var(--text);font:inherit}
+input[type=text]:focus{outline:none;border-color:var(--teal)}
+.agree{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
+  border-radius:10px;padding:14px;cursor:pointer;margin-bottom:18px}
+.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--teal);flex:0 0 auto;cursor:pointer}
+.agree span{font-size:14px}
+button{width:100%;border:0;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#04201d;
+  font-weight:700;font-size:16px;padding:15px;border-radius:11px;cursor:pointer}
+button:disabled{background:var(--panel2);color:#5d646b;cursor:not-allowed}
+.err{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:10px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><div class="mark"></div><div class="word">LinkedList</div></div>
+
+  <h1>Confidential preview</h1>
+  <p class="lede">What&rsquo;s behind this page isn&rsquo;t public. Read the four points, put your name
+  in, and you&rsquo;re in.</p>
+
+  <div class="card">
+    <h2>The agreement</h2>
+    <ol>
+      <li><b>Keep it confidential.</b> Don&rsquo;t share this link, screenshots, or what you see here
+      with anyone outside your own company.</li>
+      <li><b>Don&rsquo;t use it to build a competing product.</b> You can&rsquo;t take what you see
+      here and use it to make, fund, or help anyone make something like it.</li>
+      <li><b>Feedback belongs to LinkedList.</b> Anything you suggest, correct, or improve becomes
+      LinkedList&rsquo;s property. You&rsquo;re not claiming ownership, a share, or inventorship in it.
+      Say whatever you actually think &mdash; that&rsquo;s the whole point of showing you.</li>
+      <li><b>No reverse engineering.</b> Don&rsquo;t pull it apart to copy how it works.</li>
+    </ol>
+    <p class="fine">This is confidentiality and non-use, not a non-compete &mdash; nothing here stops
+    you working with anyone, anywhere, at any time. Patent pending (U.S. provisional 64/218,375).
+    Governed by California law. It lasts three years from the day you accept.</p>
+  </div>
+
+  <label class="field">
+    <span>Your name</span>
+    <input type="text" id="nm" autocomplete="name" placeholder="First and last" spellcheck="false">
+  </label>
+
+  <label class="field">
+    <span>Company or studio (optional)</span>
+    <input type="text" id="co" autocomplete="organization" placeholder="Where you work" spellcheck="false">
+  </label>
+
+  <label class="agree" for="ck">
+    <input type="checkbox" id="ck">
+    <span>I&rsquo;ve read the four points above and I agree to them.</span>
+  </label>
+
+  <button id="go" disabled>Open the preview</button>
+  <div class="err" id="err"></div>
+
+  <footer>
+    LinkedList &mdash; Standardizing Trust in the Entertainment Industry<br>
+    &copy; 2026 Sentinel Paradise Inc. All rights reserved.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var nm=document.getElementById('nm'), co=document.getElementById('co'),
+      ck=document.getElementById('ck'), go=document.getElementById('go'),
+      err=document.getElementById('err');
+
+  function check(){ go.disabled = !(ck.checked && nm.value.trim().length>1); }
+  nm.addEventListener('input',check); ck.addEventListener('change',check);
+
+  go.addEventListener('click',function(){
+    if(go.disabled) return;
+    var rec={ name:nm.value.trim(), company:co.value.trim(),
+              agreedAt:new Date().toISOString(), version:'2026-12-30',
+              terms:'confidentiality+non-use+feedback-assignment' };
+    try{ localStorage.setItem('ll_nda', JSON.stringify(rec)); }
+    catch(e){ err.textContent='Your browser is blocking storage. Turn off private browsing and try again.'; return; }
+    location.href='app.html';
+  });
+
+  try{ if(localStorage.getItem('ll_nda')) location.replace('app.html'); }catch(e){}
+})();
+</script>
+</body>
+</html>
